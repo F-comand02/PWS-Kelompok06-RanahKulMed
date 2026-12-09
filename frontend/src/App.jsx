@@ -55,6 +55,8 @@ import { generateLocalAssistantText } from './localLanguageModel';
 
 const API_BASE = 'http://localhost:5001/api';
 const ONTOLOGY_URI = 'http://kuliner-medan.org/ontology/Kelompok06/KomA/25#';
+const FAVORITES_STORAGE_KEY = 'ranah-kulmed-favorites';
+const SEARCH_HISTORY_STORAGE_KEY = 'ranah-kulmed-search-history';
 
 const INITIAL_ASSISTANT_MESSAGE = {
   role: 'model',
@@ -117,6 +119,20 @@ function normalizeDishSearchText(value) {
     .trim();
 }
 
+function readStoredArray(key, isValid) {
+  try {
+    const stored = window.localStorage.getItem(key);
+    if (!stored) return [];
+
+    const parsed = JSON.parse(stored);
+    if (!Array.isArray(parsed)) throw new Error('Data tersimpan bukan daftar.');
+    return parsed.filter(isValid);
+  } catch (error) {
+    console.error(`Gagal membaca data ${key} dari penyimpanan lokal.`, error);
+    return [];
+  }
+}
+
 function getEditDistance(left, right) {
   const distances = Array.from({ length: right.length + 1 }, (_, index) => index);
 
@@ -166,6 +182,61 @@ function getSimilarDishNames(query, catalog, limit) {
     })
     .slice(0, limit)
     .map((item) => item.dish);
+}
+
+function getRelatedDishResults(seedDishes, catalog, limit) {
+  if (!seedDishes.length || !catalog.length) return [];
+
+  const seedSlugs = new Set(seedDishes.map((dish) => dish.slug));
+  const seedNames = new Set(seedDishes.map((dish) => normalizeDishSearchText(dish.nama)));
+  const seedNameTokens = new Set(
+    seedDishes.flatMap((dish) =>
+      normalizeDishSearchText(dish.nama)
+        .split(' ')
+        .filter((token) => token.length > 2 && token !== 'medan')
+    )
+  );
+  const scoredDishes = catalog
+    .filter((dish) => !seedSlugs.has(dish.slug) && !seedNames.has(normalizeDishSearchText(dish.nama)))
+    .map((dish) => {
+      const ingredients = new Set((dish.bahanUtama || []).map(normalizeDishSearchText));
+      const dishNameTokens = normalizeDishSearchText(dish.nama).split(' ');
+      const sharedNameTokens = dishNameTokens.filter((token) => seedNameTokens.has(token)).length;
+      const score = Math.max(
+        ...seedDishes.map((seed) => {
+          let similarity = sharedNameTokens * 6;
+          const seedCategory = normalizeDishSearchText(seed.kategoriSlug || seed.kategori);
+          const dishCategory = normalizeDishSearchText(dish.kategoriSlug || dish.kategori);
+          const seedTechnique = normalizeDishSearchText(seed.teknikSlug || seed.metodeMasak);
+          const dishTechnique = normalizeDishSearchText(dish.teknikSlug || dish.metodeMasak);
+          const seedCulture = normalizeDishSearchText(seed.budaya);
+          const dishCulture = normalizeDishSearchText(dish.budaya);
+          const seedServingTime = normalizeDishSearchText(seed.waktuSajian);
+          const dishServingTime = normalizeDishSearchText(dish.waktuSajian);
+          const seedTaste = normalizeDishSearchText(seed.rasaDominan);
+          const dishTaste = normalizeDishSearchText(dish.rasaDominan);
+          if (seedCategory && seedCategory === dishCategory) similarity += 4;
+          if (seedTechnique && seedTechnique === dishTechnique) similarity += 3;
+          if (seedCulture && seedCulture === dishCulture) similarity += 2;
+          if (seedServingTime && seedServingTime === dishServingTime) similarity += 1;
+          if (seedTaste && seedTaste === dishTaste) similarity += 1;
+          const sharedIngredients = (seed.bahanUtama || [])
+            .map(normalizeDishSearchText)
+            .filter((ingredient) => ingredient && ingredients.has(ingredient)).length;
+          similarity += Math.min(sharedIngredients, 2) * 2;
+          return similarity;
+        })
+      );
+      return { dish, score };
+    })
+    .filter((item) => item.score > 0)
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        (b.dish.restoran?.rating || 0) - (a.dish.restoran?.rating || 0)
+    );
+
+  return scoredDishes.slice(0, limit).map((item) => item.dish);
 }
 
 const NODE_COLORS = {
@@ -1087,8 +1158,31 @@ export default function App() {
   const [loading, setLoading] = useState(false);
 
   // Favorites & Search History
-  const [favorites, setFavorites] = useState([]);
-  const [searchHistory, setSearchHistory] = useState([]);
+  const [favorites, setFavorites] = useState(() =>
+    readStoredArray(FAVORITES_STORAGE_KEY, (item) => typeof item === 'string')
+  );
+  const [searchHistory, setSearchHistory] = useState(() =>
+    readStoredArray(
+      SEARCH_HISTORY_STORAGE_KEY,
+      (item) => item && typeof item.query === 'string' && typeof item.time === 'string'
+    )
+  );
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favorites));
+    } catch (error) {
+      console.error('Gagal menyimpan favorit ke penyimpanan lokal.', error);
+    }
+  }, [favorites]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(SEARCH_HISTORY_STORAGE_KEY, JSON.stringify(searchHistory));
+    } catch (error) {
+      console.error('Gagal menyimpan riwayat pencarian ke penyimpanan lokal.', error);
+    }
+  }, [searchHistory]);
 
   // Detail modal, Knowledge Graph, SPARQL Lab & Clipboard states
   const [selectedDish, setSelectedDish] = useState(null);
@@ -1525,10 +1619,20 @@ export default function App() {
 
     const catalog = allDishes.length ? allDishes : DEMO_DISHES;
     const exactMatches = catalog.filter((dish) => normalizeDishSearchText(dish.nama) === query);
-    if (exactMatches.length) return { items: exactMatches.slice(0, 1), isFallback: false };
+    if (exactMatches.length) {
+      return {
+        items: [...exactMatches, ...getRelatedDishResults(exactMatches, catalog, 8)].slice(0, 8),
+        isFallback: false,
+      };
+    }
 
     const nameMatches = catalog.filter((dish) => normalizeDishSearchText(dish.nama).includes(query));
-    if (nameMatches.length) return { items: nameMatches.slice(0, 8), isFallback: false };
+    if (nameMatches.length) {
+      return {
+        items: [...nameMatches, ...getRelatedDishResults(nameMatches, catalog, 8)].slice(0, 8),
+        isFallback: false,
+      };
+    }
 
     return {
       items: getSimilarDishNames(searchInput, catalog, 8),
@@ -1566,26 +1670,35 @@ export default function App() {
     const searchPool = hasStructuredFilters ? results : fullCatalog;
     if (!query) return searchPool;
 
-    const exactMatches = searchPool.filter((dish) =>
-      [dish.nama, dish.namaEn].some((name) => normalizeDishSearchText(name) === query)
-    );
-    if (exactMatches.length) return exactMatches.slice(0, 1);
-
-    return searchPool.filter((dish) =>
+    const nameMatches = searchPool.filter((dish) =>
       [dish.nama, dish.namaEn].some((name) => normalizeDishSearchText(name).includes(query))
     );
+    const exactMatches = nameMatches.filter((dish) =>
+      [dish.nama, dish.namaEn].some((name) => normalizeDishSearchText(name) === query)
+    );
+    return [...exactMatches, ...nameMatches.filter((dish) => !exactMatches.includes(dish))];
   }, [fullCatalog, hasStructuredFilters, results, searchInput]);
+  const relatedSearchResults = useMemo(() => {
+    if (!searchInput.trim() || !directSearchResults.length) return [];
+
+    const searchPool = hasStructuredFilters ? results : fullCatalog;
+    return getRelatedDishResults(directSearchResults, searchPool, 3);
+  }, [directSearchResults, fullCatalog, hasStructuredFilters, results, searchInput]);
   const similarSearchResults = useMemo(() => {
     if (!searchInput.trim() || directSearchResults.length) return [];
 
     const searchPool = hasStructuredFilters ? results : fullCatalog;
     const similarResults = getSimilarDishNames(searchInput, searchPool, 3);
-    return similarResults.length ? similarResults : getSimilarDishNames(searchInput, fullCatalog, 3);
+    const fallbackResults = similarResults.length ? similarResults : getSimilarDishNames(searchInput, fullCatalog, 3);
+    return [...fallbackResults, ...getRelatedDishResults(fallbackResults, fullCatalog, 3)];
   }, [directSearchResults, fullCatalog, hasStructuredFilters, results, searchInput]);
-  const matchingSearchResults = directSearchResults.length ? directSearchResults : similarSearchResults;
+  const matchingSearchResults = directSearchResults.length
+    ? [...directSearchResults, ...relatedSearchResults]
+    : similarSearchResults;
   const isSearchRecommendation = Boolean(
     searchInput.trim() && !directSearchResults.length && similarSearchResults.length
   );
+  const hasRelatedSearchResults = Boolean(directSearchResults.length && relatedSearchResults.length);
 
   const activePool = hasActiveFilter ? matchingSearchResults : fullCatalog;
   const displayedResults = activePool.slice(0, visibleCount);
@@ -2514,7 +2627,9 @@ export default function App() {
                 <div>
                   <h2 className={`font-display text-2xl font-black ${darkMode ? 'text-white' : 'text-stone-900'}`}>
                     {searchInput.trim()
-                      ? isSearchRecommendation
+                      ? hasRelatedSearchResults
+                        ? `Hasil Pencarian & Rekomendasi (${matchingSearchResults.length})`
+                        : isSearchRecommendation
                         ? `Rekomendasi Nama Mirip (${matchingSearchResults.length})`
                         : `Hasil Pencarian (${matchingSearchResults.length})`
                       : hasActiveFilter
@@ -3548,21 +3663,6 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Floating shortcut for the offline assistant outside Beranda */}
-      {activeView !== 'beranda' && (
-        <button
-          type="button"
-          onClick={() => {
-            setActiveView('beranda');
-            setAiOpen(true);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold shadow-lg shadow-red-700/30 transition-all cursor-pointer"
-        >
-          <OrganicCulinaryBowlIcon className="w-4 h-4" />
-          <span>Tanya Asisten Kuliner</span>
-        </button>
-      )}
     </div>
   );
 }
