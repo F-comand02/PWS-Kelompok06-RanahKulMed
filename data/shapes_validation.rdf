@@ -1,0 +1,281 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#"
+     xml:base="http://kuliner-medan.org/ontology/Kelompok06/KomA/25"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:ex="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#"
+     xmlns:sh="http://www.w3.org/ns/shacl#"
+     xmlns:dbr="http://dbpedia.org/resource/"
+     xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:schema="http://schema.org/">
+    <owl:Ontology rdf:about="http://kuliner-medan.org/ontology/Kelompok06/KomA/25/shapes"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/ns/shacl#class -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/shacl#class"/>
+    
+
+
+    <!-- http://www.w3.org/ns/shacl#datatype -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/shacl#datatype"/>
+    
+
+
+    <!-- http://www.w3.org/ns/shacl#maxCount -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/shacl#maxCount"/>
+    
+
+
+    <!-- http://www.w3.org/ns/shacl#maxInclusive -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/shacl#maxInclusive"/>
+    
+
+
+    <!-- http://www.w3.org/ns/shacl#message -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/shacl#message"/>
+    
+
+
+    <!-- http://www.w3.org/ns/shacl#minCount -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/shacl#minCount"/>
+    
+
+
+    <!-- http://www.w3.org/ns/shacl#minInclusive -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/shacl#minInclusive"/>
+    
+
+
+    <!-- http://www.w3.org/ns/shacl#path -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/shacl#path"/>
+    
+
+
+    <!-- http://www.w3.org/ns/shacl#pattern -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/shacl#pattern"/>
+    
+
+
+    <!-- http://www.w3.org/ns/shacl#property -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/shacl#property"/>
+    
+
+
+    <!-- http://www.w3.org/ns/shacl#targetClass -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/shacl#targetClass"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/ns/shacl#NodeShape -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/shacl#NodeShape"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://kuliner-medan.org/ontology/Kelompok06/KomA/25#KulinerShape -->
+
+    <owl:NamedIndividual rdf:about="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#KulinerShape">
+        <rdf:type rdf:resource="http://www.w3.org/ns/shacl#NodeShape"/>
+        <sh:property>
+            <rdf:Description>
+                <sh:datatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                <sh:maxCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:maxCount>
+                <sh:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</sh:maxInclusive>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:minCount>
+                <sh:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</sh:minInclusive>
+                <sh:path rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#tingkatKepedasan"/>
+            </rdf:Description>
+        </sh:property>
+        <sh:property>
+            <rdf:Description>
+                <sh:class rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#Kategori"/>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:minCount>
+                <sh:path rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#kategori"/>
+            </rdf:Description>
+        </sh:property>
+        <sh:property>
+            <rdf:Description>
+                <sh:class rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#PengaruhBudaya"/>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:minCount>
+                <sh:path rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#pengaruhBudaya"/>
+            </rdf:Description>
+        </sh:property>
+        <sh:property>
+            <rdf:Description>
+                <sh:class rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#BahanUtama"/>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:minCount>
+                <sh:path rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#memilikiBahan"/>
+            </rdf:Description>
+        </sh:property>
+        <sh:property>
+            <rdf:Description>
+                <sh:class rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#Restoran"/>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:minCount>
+                <sh:path rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#rekomendasiTempat"/>
+            </rdf:Description>
+        </sh:property>
+        <sh:property>
+            <rdf:Description>
+                <sh:datatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:minCount>
+                <sh:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</sh:minInclusive>
+                <sh:path rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#hargaMin"/>
+            </rdf:Description>
+        </sh:property>
+        <sh:property>
+            <rdf:Description>
+                <sh:datatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:minCount>
+                <sh:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</sh:minInclusive>
+                <sh:path rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#hargaMax"/>
+            </rdf:Description>
+        </sh:property>
+        <sh:property>
+            <rdf:Description>
+                <sh:message xml:lang="id">Setiap kuliner wajib memiliki label @id dan @en.</sh:message>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sh:minCount>
+                <sh:path rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+            </rdf:Description>
+        </sh:property>
+        <sh:property>
+            <rdf:Description>
+                <sh:message xml:lang="id">Deskripsi wajib diisi.</sh:message>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:minCount>
+                <sh:path rdf:resource="http://schema.org/description"/>
+            </rdf:Description>
+        </sh:property>
+        <sh:property>
+            <rdf:Description>
+                <sh:message xml:lang="id">URL gambar harus HTTPS valid.</sh:message>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:minCount>
+                <sh:path rdf:resource="http://schema.org/image"/>
+                <sh:pattern>^https?://</sh:pattern>
+            </rdf:Description>
+        </sh:property>
+        <sh:property>
+            <rdf:Description>
+                <sh:datatype rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+                <sh:maxCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:maxCount>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:minCount>
+                <sh:path rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#isHalal"/>
+            </rdf:Description>
+        </sh:property>
+        <sh:targetClass rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#Kuliner"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://kuliner-medan.org/ontology/Kelompok06/KomA/25#RestoranShape -->
+
+    <owl:NamedIndividual rdf:about="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#RestoranShape">
+        <rdf:type rdf:resource="http://www.w3.org/ns/shacl#NodeShape"/>
+        <sh:property>
+            <rdf:Description>
+                <sh:datatype rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:minCount>
+                <sh:path rdf:resource="http://schema.org/address"/>
+            </rdf:Description>
+        </sh:property>
+        <sh:property>
+            <rdf:Description>
+                <sh:datatype rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:minCount>
+                <sh:path rdf:resource="http://schema.org/name"/>
+            </rdf:Description>
+        </sh:property>
+        <sh:property>
+            <rdf:Description>
+                <sh:class rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#Kelurahan"/>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:minCount>
+                <sh:path rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#berlokasiDiKelurahan"/>
+            </rdf:Description>
+        </sh:property>
+        <sh:property>
+            <rdf:Description>
+                <sh:class rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#Kecamatan"/>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:minCount>
+                <sh:path rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#berlokasiDi"/>
+            </rdf:Description>
+        </sh:property>
+        <sh:property>
+            <rdf:Description>
+                <sh:datatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+                <sh:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.85</sh:maxInclusive>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:minCount>
+                <sh:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.40</sh:minInclusive>
+                <sh:path rdf:resource="http://www.w3.org/2003/01/geo/wgs84_pos#lat"/>
+            </rdf:Description>
+        </sh:property>
+        <sh:property>
+            <rdf:Description>
+                <sh:class rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#TitikKoordinat"/>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:minCount>
+                <sh:path rdf:resource="http://schema.org/geo"/>
+            </rdf:Description>
+        </sh:property>
+        <sh:property>
+            <rdf:Description>
+                <sh:datatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+                <sh:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">98.85</sh:maxInclusive>
+                <sh:minCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sh:minCount>
+                <sh:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">98.50</sh:minInclusive>
+                <sh:path rdf:resource="http://www.w3.org/2003/01/geo/wgs84_pos#long"/>
+            </rdf:Description>
+        </sh:property>
+        <sh:targetClass rdf:resource="http://kuliner-medan.org/ontology/Kelompok06/KomA/25#Restoran"/>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
