@@ -130,5 +130,5 @@ Disusun untuk memenuhi **Tugas Besar Mata Kuliah Web Semantik**:
 | 1 | **Farel Yamotaro Hia** | 251402069 | Project Manager |
 | 2 | **Yabesh Day Siahaan** | 251402004 | Anggota |
 | 3 | **William Fransisco Sihotang** | 251402052 | Anggota |
-| 4 | **** | 251402052 | Anggota |
+| 4 | **Ray Nathan Geereno Saragih** | 251402046 | Anggota |
 | 5 | **** | 251402128 | Anggota |
